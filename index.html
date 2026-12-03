@@ -15,17 +15,15 @@
       } catch (e) {}
     })();
   </script>
-  <title>Evora | Modern Apparel & Everyday Style</title>
-  <meta name="description" content="Evora is a modern apparel label — everyday clothing made to last. Shop embroidered shirts, co-ord sets, knits and sweatpants with cash on delivery across Pakistan.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Evora">
-  <meta property="og:title" content="Evora | Modern Apparel & Everyday Style">
-  <meta property="og:description" content="Everyday clothing made to last. Embroidered shirts, co-ord sets, knits and sweatpants — cash on delivery across Pakistan.">
+  <title data-i18n="nav.title">Evora</title>
+  <meta name="description" content="" data-i18n="nav.description">
+  <meta property="og:title" content="Evora" data-i18n="nav.ogTitle">
+  <meta property="og:description" content="Crafted to wear, built to last." data-i18n="nav.ogDescription">
   <meta property="og:image" content="assets/evora-logo.png">
   <meta name="theme-color" content="#1a1a1a">
   <link rel="canonical" href="https://evora-server.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="assets/evora-logo.svg">
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=41">
 
   <style>
   .deals-slider {
@@ -97,13 +95,13 @@
 
   <!-- Cart side panel -->
   <div class="cart-panel-overlay" id="cartPanelOverlay"></div>
-  <aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Your cart" aria-hidden="true">
+  <aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Your cart" aria-hidden="true" data-i18n="cart.title">
     <div class="cp-header">
       <span class="cp-header-title">
         <img src="assets/shopping-cart-1135-svgrepo-com.svg" alt="" class="cp-header-icon" width="16" height="16">
         Your Cart
       </span>
-      <button type="button" class="cp-close" id="cartPanelClose" aria-label="Close cart">&times;</button>
+      <button type="button" class="cp-close" id="cartPanelClose" aria-label="Close cart" data-i18n="cart.closeAria">&times;</button>
     </div>
 
     <div class="cp-scroll" id="cartPanelScroll">
@@ -119,8 +117,8 @@
           <img class="cp-upsell-fire" src="assets/icon-fire.svg" alt="">
           <span class="cp-upsell-title">Popular with your order</span>
           <div class="cp-upsell-arrows">
-            <button type="button" class="cp-upsell-arrow prev" id="cpUpsellPrev" aria-label="Scroll left">&lsaquo;</button>
-            <button type="button" class="cp-upsell-arrow next" id="cpUpsellNext" aria-label="Scroll right">&rsaquo;</button>
+            <button type="button" class="cp-upsell-arrow prev" id="cpUpsellPrev" aria-label="Scroll left" data-i18n="cart.upsellPrevAria">&lsaquo;</button>
+            <button type="button" class="cp-upsell-arrow next" id="cpUpsellNext" aria-label="Scroll right" data-i18n="cart.upsellNextAria">&rsaquo;</button>
           </div>
         </div>
         <div class="cp-upsell-track" id="cartPanelUpsellTrack"></div>
@@ -136,7 +134,7 @@
   </aside>
 
   <!-- Floating "added to cart" bar -->
-  <div class="cart-float-bar" id="cartFloatBar" role="button" tabindex="0" aria-label="View cart">
+  <div class="cart-float-bar" id="cartFloatBar" role="button" tabindex="0" aria-label="View cart" data-i18n="float.viewCart">
     <span class="cfb-shine"></span>
     <span class="cfb-count">0</span>
     <span class="cfb-label">View Cart</span>
@@ -146,7 +144,7 @@
 
   <!-- Categories side panel (slides in from left) -->
   <div class="categories-panel-overlay" id="categoriesPanelOverlay"></div>
-  <aside class="categories-panel" id="categoriesPanel" role="dialog" aria-label="Categories" aria-hidden="true">
+  <aside class="categories-panel" id="categoriesPanel" role="dialog" aria-label="Categories" aria-hidden="true" data-i18n="category.title">
     <div class="categories-panel-header">
       <img src="assets/evora-logo.svg" alt="Evora" class="categories-panel-logo">
     </div>
@@ -162,13 +160,13 @@
       <!-- LEFT: Categories button + Search -->
       <div class="navbar-left">
         <div class="categories-wrap">
-          <button class="categories-btn" id="categoriesBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="categoriesPanel">
+          <button class="categories-btn" id="categoriesBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="categoriesPanel" data-i18n="header.categoriesAria">
             <svg class="categories-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path fill="currentColor" d="M3 4h14a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2zm0 6h14a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2zm0 6h14a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2z"/>
             </svg>
           </button>
         </div>
-        <button class="icon-btn search-btn" id="navSearchBtn" type="button" aria-label="Search the shop" title="Search">
+        <button class="icon-btn search-btn" id="navSearchBtn" type="button" aria-label="Search the shop" title="Search" data-i18n="header.searchAria">
           <svg class="search-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
       </div>
@@ -179,43 +177,43 @@
       <!-- RIGHT: Account + Cart -->
       <div class="topbar-actions">
         <div class="account-wrap" id="accountWrap">
-          <button class="icon-btn account-btn" id="navAccountBtn" aria-label="Account" aria-haspopup="true" aria-expanded="false" aria-controls="accountDropdown">
+          <button class="icon-btn account-btn" id="navAccountBtn" aria-label="Account" aria-haspopup="true" aria-expanded="false" aria-controls="accountDropdown" data-i18n="header.accountAria">
             <svg class="account-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </button>
           <div class="options-dropdown" id="accountDropdown" role="menu">
             <div class="dropdown-header">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>Settings</span>
+              <span data-i18n="account.settings">Settings</span>
             </div>
             <div class="dropdown-divider"></div>
             <div class="dropdown-section">
-              <span class="dropdown-label">Language</span>
+              <span class="dropdown-label" data-i18n="account.language">Language</span>
               <div class="dropdown-options" role="group" aria-label="Language">
-                <button class="dropdown-option" data-setting="language" data-value="en" role="menuitemradio" aria-checked="true">English</button>
-                <button class="dropdown-option" data-setting="language" data-value="ur" role="menuitemradio" aria-checked="false">اردو</button>
+                <button class="dropdown-option" data-setting="language" data-value="en" role="menuitemradio" aria-checked="true" data-i18n="account.english">English</button>
+                <button class="dropdown-option" data-setting="language" data-value="ur" role="menuitemradio" aria-checked="false" data-i18n="account.urdu">اردو</button>
               </div>
             </div>
             <div class="dropdown-section">
-              <span class="dropdown-label">Theme</span>
+              <span class="dropdown-label" data-i18n="account.theme">Theme</span>
               <div class="dropdown-options" role="group" aria-label="Theme">
-                <button class="dropdown-option" data-setting="theme" data-value="light" role="menuitemradio" aria-checked="true">Light</button>
-                <button class="dropdown-option" data-setting="theme" data-value="dark" role="menuitemradio" aria-checked="false">Dark</button>
+                <button class="dropdown-option" data-setting="theme" data-value="light" role="menuitemradio" aria-checked="true" data-i18n="account.light">Light</button>
+                <button class="dropdown-option" data-setting="theme" data-value="dark" role="menuitemradio" aria-checked="false" data-i18n="account.dark">Dark</button>
               </div>
             </div>
             <div class="dropdown-section">
-              <span class="dropdown-label">Currency</span>
+              <span class="dropdown-label" data-i18n="account.currency">Currency</span>
               <div class="dropdown-options" role="group" aria-label="Currency">
-                <button class="dropdown-option" data-setting="currency" data-value="PKR" role="menuitemradio" aria-checked="true">PKR (Rs.)</button>
-                <button class="dropdown-option" data-setting="currency" data-value="USD" role="menuitemradio" aria-checked="false">USD ($)</button>
+                <button class="dropdown-option" data-setting="currency" data-value="PKR" role="menuitemradio" aria-checked="true" data-i18n="account.pkr">PKR (Rs.)</button>
+                <button class="dropdown-option" data-setting="currency" data-value="USD" role="menuitemradio" aria-checked="false" data-i18n="account.usd">USD ($)</button>
               </div>
             </div>
             <div class="dropdown-divider"></div>
-            <a href="account.html" class="options-link" role="menuitem">My Account</a>
+            <a href="account.html" class="options-link" role="menuitem" data-i18n="account.myAccount">My Account</a>
           </div>
         </div>
         <div class="cart-wrap">
           <button class="icon-btn cart-btn" id="cartBtn" aria-label="View cart" aria-haspopup="dialog">
-            <img class="icon-btn-img" src="assets/shopping-cart-1135-svgrepo-com.svg" alt="" aria-hidden="true" width="16" height="16">
+            <img class="icon-btn-img" src="assets/shopping-cart-1135-svgrepo-com.svg" alt="" aria-hidden="true" width="22" height="22">
             <span class="badge">0</span>
           </button>
         </div>
@@ -308,7 +306,7 @@
   <section class="search-bar-section">
     <form class="search-bar" id="menuSearchForm" role="search">
   <img src="assets/search.png" alt="" class="search-icon-img">
-  <input type="text" id="menuSearchInput" class="search-input" placeholder="Search for Olive Drape Co-Ord Set..." aria-label="Search menu items" autocomplete="off">
+  <input type="text" id="menuSearchInput" class="search-input" placeholder="Search for Olive Drape Co-Ord Set..." aria-label="Search menu items" autocomplete="off" data-i18n-placeholder="search.placeholder" data-i18n-aria="search.searchAria">
   <button type="submit" class="search-submit-btn" aria-label="Search">
     <img src="assets/arrow.svg" alt="" class="search-arrow-img">
   </button>
@@ -396,8 +394,8 @@
       <div class="footer-col">
         <h4 class="footer-heading">Follow us</h4>
         <div class="footer-social">
-          <a href="#" class="footer-social-link" aria-label="Facebook"><span class="ft-icon ft-icon-fb" aria-hidden="true"></span></a>
-          <a href="#" class="footer-social-link" aria-label="Instagram"><span class="ft-icon ft-icon-ig" aria-hidden="true"></span></a>
+          <a href="#" class="footer-social-link" aria-label="Facebook" data-i18n-aria="footer.facebookAria"><span class="ft-icon ft-icon-fb" aria-hidden="true"></span></a>
+          <a href="#" class="footer-social-link" aria-label="Instagram" data-i18n-aria="footer.instagramAria"><span class="ft-icon ft-icon-ig" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="footer-col">
@@ -420,19 +418,20 @@
     </div>
   </footer>
 
-  <button class="floating-btn floating-search" id="floatingSearch" type="button" aria-label="Search the shop">
+  <button class="floating-btn floating-search" id="floatingSearch" type="button" aria-label="Search the shop" data-i18n="float.searchAria">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/>
     </svg>
   </button>
-  <button class="floating-btn floating-top" id="floatingTop" type="button" aria-label="Back to top">
+  <button class="floating-btn floating-top" id="floatingTop" type="button" aria-label="Back to top" data-i18n="float.topAria">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/>
     </svg>
   </button>
 
   <!-- Cookie Consent Banner -->
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" aria-describedby="cookieDesc" hidden>
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" aria-describedby="cookieDesc" hidden data-i18n="cookie.description">
+      <p data-i18n="cookie.description">We use cookies to remember your cart, account, and preferences. By accepting, you agree to our use of essential and preference cookies.</p>
     <div class="cookie-content">
       <p id="cookieDesc">We use cookies to remember your cart, account, and preferences. By accepting, you agree to our use of essential and preference cookies.</p>
       <div class="cookie-actions">
@@ -470,9 +469,10 @@
     </div>
   </div>
 
-  <script src="catalog.js?v=30"></script>
-  <script src="api-client.js?v=31"></script>
-  <script src="visitor-track.js?v=1"></script>
-  <script src="script.js?v=32"></script>
+  <script src="catalog.js?v=31"></script>
+  <script src="api-client.js?v=32"></script>
+  <script src="visitor-track.js?v=2"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="script.js?v=33"></script>
 </body>
 </html>

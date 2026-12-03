@@ -34,3 +34,5 @@ desktop.ini
 # ---- Local scratch ----
 *.tmp
 *.bak
+
+.vercel

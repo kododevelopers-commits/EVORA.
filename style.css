@@ -564,14 +564,14 @@ button {
 }
 
 .icon-btn-img {
-  width: 16px;
-  height: 16px;
+  width: 25px;
+  height: 25px;
   transition: opacity 0.2s ease;
 }
 
 .cart-btn .icon-btn-img {
-  width: 16px !important;
-  height: 16px !important;
+  width: 25px !important;
+  height: 25px !important;
 }
 
 .categories-btn:hover {
@@ -594,8 +594,8 @@ button {
   background-color: rgba(26, 26, 26, 0.08);
 }
 .search-btn-ico {
-  width: 18px;
-  height: 18px;
+  width: 25px;
+  height: 25px;
 }
 
 /* Account button — same size as cart, neutral hover so the stroke stays visible */
@@ -607,8 +607,8 @@ button {
   background-color: rgba(26, 26, 26, 0.08);
 }
 .account-btn-ico {
-  width: 22px;
-  height: 22px;
+  width: 25px;
+  height: 25px;
 }
 .account-btn.signed-in {
   background-color: transparent;
@@ -845,6 +845,7 @@ button {
   gap: 14px;
   background-color: #1a1a1a;
   background-image: linear-gradient(90deg, #1a1a1a 0%, #333333 100%);
+  border: 1px solid rgba(255,255,255,0.2);
   border-radius: 999px;
   padding: 12px 26px 12px 12px;
   box-shadow: 0 16px 36px rgba(26, 26, 26, 0.4);
@@ -5186,5 +5187,29 @@ body:not(.home) .page-banner {
 
   .cookie-customize-actions .cookie-btn {
     width: 100%;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme="dark"] {
+  body {
+    color: #f5f5f5;
+    background-color: #1a1a1a;
+  }
+  .category-label {
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+  .icon-btn {
+    color: #fff;
+    filter: invert(1);
+  }
+  .icon-btn.cart-btn {
+    filter: none;
+  }
+  .cart-float-bar {
+    background-color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    box-shadow: 0 16px 36px rgba(26, 26, 26, 0.4), 0 0 20px #1a1a1a;
   }
 }

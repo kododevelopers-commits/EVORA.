@@ -1496,13 +1496,25 @@
           }
         });
 
-        if (bestIdx === -1 || bestDist > 30) {
-          tip.style.display = 'none';
-          draw();
-          return;
-        }
+        var p;
+        var isEmptyDay = false;
 
-        var p = points[bestIdx];
+        if (bestIdx === -1 || bestDist > 30) {
+          // No nearby data point - show zeros for this day
+          isEmptyDay = true;
+          // Calculate day from mouse X position
+          var dayOfYearFromX = Math.round((mx - padL) / plotW * daysInMonth);
+          var date = new Date(firstDay.getTime() + dayOfYearFromX * 86400000);
+          p = {
+            day: String(date.getDate()).padStart(2, '0'),
+            month: date.toLocaleString('en', { month: 'short' }),
+            orders: 0,
+            visitors: 0,
+            date: date
+          };
+        } else {
+          p = points[bestIdx];
+        }
         var dayOfYear = Math.ceil((p.date - firstDay) / 86400000);
         var px = xForDayOfYear(dayOfYear);
 
@@ -1518,9 +1530,15 @@
         tip.style.display = 'block';
         tip.style.left = (px + 10) + 'px';
         tip.style.top = (my - 20) + 'px';
+        var ordersLabel = 'Orders: ';
+        var visitorsLabel = 'Visitors: ';
+        if (window.i18n && window.i18n.currentLang === 'ur') {
+          ordersLabel = 'آرڈرز: ';
+          visitorsLabel = 'ویزٹرز: ';
+        }
         tip.innerHTML = '<strong>' + p.day + ' ' + p.month + ' ' + selYear + '</strong><br>' +
-          '<span style="color:#c8a24a">Orders: ' + p.orders + '</span><br>' +
-          '<span style="color:#4a90e2">Visitors: ' + p.visitors + '</span>';
+          '<span style="color:#c8a24a">' + ordersLabel + p.orders + '</span><br>' +
+          '<span style="color:#4a90e2">' + visitorsLabel + p.visitors + '</span>';
       });
 
       canvas.addEventListener('mouseleave', function () {

@@ -8,7 +8,332 @@
   window.EVORA_API.cartReady.catch(function () { /* product page handles failure */ });
 
   // ---------- Site Content (Changes tab) ----------
-  // Load and render dynamic site content from the public API
+// ---------- i18n (Language translations) ----------
+  var I18N = {
+    en: {
+      "nav.search": "Search",
+      "nav.account": "Account",
+      "nav.cart": "Cart",
+      "dropdown.settings": "Settings",
+      "dropdown.language": "Language",
+      "dropdown.theme": "Theme",
+      "dropdown.currency": "Currency",
+      "dropdown.my_account": "My Account",
+      "lang.en": "English",
+      "lang.ur": "اردو",
+      "theme.light": "Light",
+      "theme.dark": "Dark",
+      "currency.pkr": "PKR (Rs.)",
+      "currency.usd": "USD ($)",
+      "carousel.shop_now": "Shop Now",
+      "search.placeholder": "Search for Olive Drape Co-Ord Set...",
+      "category.popular_items": "Popular <em>Items</em>",
+      "category.view_all": "View All &rarr;",
+      "category.men": "Men",
+      "category.women": "Women",
+      "category.unisex": "Unisex",
+      "story.eyebrow": "Our Story",
+      "story.title": "Crafted to Wear,<br><em>Built to Last</em>",
+      "story.desc": "Evora is a modern clothing label for everyday wear. We design clean, well-fitted pieces using quality fabrics &mdash; made to be layered, lived in, and loved across seasons.",
+      "story.point1": "Thoughtfully sourced, breathable fabrics",
+      "story.point2": "Fits perfected on real bodies, not mannequins",
+      "story.point3": "Small-batch production, less waste",
+      "story.read_our_story": "Read Our Story",
+      "story.shop_collection": "Shop the Collection",
+      "values.eyebrow": "What We Stand For",
+      "values.title": "Our Values",
+      "values.design.title": "Quiet design, honest fabrics",
+      "values.design.desc": "We strip away the noise. Every seam, every fibre is chosen for how it feels after a full day — not how it looks on a hanger.",
+      "values.fit.title": "Fit perfected on real bodies",
+      "values.fit.desc": "Our patterns are tested on people who move, sit, stretch, and live in them. No mannequin shortcuts.",
+      "values.waste.title": "Small batches, less waste",
+      "values.waste.desc": "We produce in controlled runs. What does not sell does not end up in landfill.",
+      "journey.eyebrow": "Our Journey",
+      "journey.title": "From a single sketchbook to a growing label",
+      "journey.2019": "2019",
+      "journey.2019.desc": "Founded in a Karachi apartment. First collection: 12 pieces, hand-cut.",
+      "journey.2021": "2021",
+      "journey.2021.desc": "First retail pop-up. 500+ customers in three days.",
+      "journey.2023": "2023",
+      "journey.2023.desc": "Launched womenswear and unisex lines. Team grows to eight.",
+      "journey.2025": "2025",
+      "journey.2025.desc": "New studio space. In-house sampling and quality lab.",
+      "journey.today": "Today",
+      "journey.today.desc": "Serving customers across Pakistan. Still designing for everyday life.",
+      "blog.eyebrow": "From The Studio",
+      "blog.title": "Latest Notes & Stories",
+      "blog.read_more": "Read more &rarr;",
+      "footer.tagline": "Modern clothing, made for everyday life.",
+      "footer.contact": "Contact us",
+      "footer.phone": "0334-3745379",
+      "footer.studio": "Studio — Karachi, Pakistan",
+      "footer.follow": "Follow us",
+      "footer.help": "Help",
+      "footer.support": "Contact Support",
+      "footer.locations": "Our Locations",
+      "footer.blogs": "Blogs",
+      "footer.bank": "Bank Discounts",
+      "footer.powered": "POWERED BY",
+      "footer.privacy": "PRIVACY POLICY",
+      "footer.faqs": "FAQS",
+      "cart.title": "Your Cart",
+      "cart.empty": "Your bag is empty",
+      "cart.shop_now": "Shop Now",
+      "cart.add_more": "Add more items",
+      "cart.popular_with_order": "Popular with your order",
+      "cart.subtotal": "Subtotal",
+      "cart.gst": "GST (18%)",
+      "cart.delivery": "Delivery",
+      "cart.total": "Total",
+      "cart.checkout": "Proceed to Checkout",
+      "cart.upsell.free_delivery": "Add Rs. 2,000 more for free delivery",
+      "cart.upsell.spend": "Spend Rs. {amount} more for free delivery",
+      "checkout.title": "Checkout",
+      "checkout.email": "Email",
+      "checkout.phone": "Phone",
+      "checkout.address": "Delivery Address",
+      "checkout.city": "City",
+      "checkout.notes": "Order Notes (optional)",
+      "checkout.place_order": "Place Order",
+      "checkout.order_summary": "Order Summary",
+      "checkout.subtotal": "Subtotal",
+      "checkout.gst": "GST (18%)",
+      "checkout.delivery": "Delivery",
+      "checkout.total": "Total",
+      "checkout.pay_on_delivery": "Pay on Delivery",
+      "contact.title": "Contact Us",
+      "contact.name": "Name",
+      "contact.email": "Email",
+      "contact.subject": "Subject",
+      "contact.message": "Message",
+      "contact.fullName": "Full Name",
+      "contact.emailAddress": "Email Address",
+      "contact.phoneNum": "Phone Number",
+      "contact.subDefault": "Select a topic...",
+      "contact.subOrder": "Order Question",
+      "contact.subComplaint": "Submit a Complaint",
+      "contact.subFeedback": "Feedback",
+      "contact.subWholesale": "Partnership / Wholesale",
+      "contact.formHeading": "Send Us a Message",
+      "contact.formDesc": "Fill out the form and our team will respond within 24 hours.",
+      "contact.sendBtn": "Send Message",
+      "contact.successMsg": "Thanks! Your message has been received — we'll be in touch soon.",
+      "contact.fullNamePlaceholder": "Your name",
+      "contact.emailPlaceholder": "you@example.com",
+      "contact.phonePlaceholder": "03XX-XXXXXXX",
+      "contact.msgPlaceholder": "Tell us what's on your mind...",
+      "contact.callUsHeading": "Call Us",
+      "contact.callUsDesc": "Mon–Sat, 10 AM – 8 PM",
+      "contact.emailUsHeading": "Email Us",
+      "contact.emailUsDesc": "We reply within 24 hours.",
+      "contact.visitHeading": "Visit Our Studio",
+      "contact.visitDesc": "By appointment only — drop us a note first.",
+      "contact.hoursHeading": "Support Hours",
+      "contact.hoursDesc": "10:00 AM – 8:00 PM, Monday through Saturday",
+      "contact.send": "Send Message",
+      "contact.success": "Thanks! We'll get back to you soon.",
+      "contact.error": "Something went wrong. Please try again.",
+      "about.eyebrow": "About Us",
+      "about.title": "Evora — Crafted to Wear, Built to Last",
+      "about.desc": "From a single sketchbook to a wardrobe staple across the country — here's the story behind Evora.",
+      "about.whoHeading": "Who We Are",
+      "about.whoSub": "Quiet design, honest fabrics",
+      "about.whoDesc": "Evora is a modern clothing label built on the idea that everyday wear should feel as good as it looks. Every piece is designed in-house, cut from quality fabrics, and finished with the kind of details that hold up to real life — wash after wash, season after season.",
+      "about.whoCta": "Shop the Collection",
+      "about.valuesHeading": "What We Stand For",
+      "about.valuesSub": "Our Values",
+      "about.val1Title": "Quality Fabrics",
+      "about.val1Desc": "Hand-picked cottons, linens and fleeces — sourced for feel, not just for looks.",
+      "about.val2Title": "Honest Pricing",
+      "about.val2Desc": "No middlemen, no markups. You pay for the cut, the fabric, and the work — not the label.",
+      "about.val3Title": "Made to Last",
+      "about.val3Desc": "Timeless fits, sturdy stitching, and washes that keep their shape — designed to be worn for years.",
+      "about.journeyHeading": "Our Journey",
+      "about.journeySub": "From Sketchbook to Streetwear",
+      "about.step1Year": "2019",
+      "about.step1Title": "The First Capsule",
+      "about.step1Desc": "Evora started as a six-piece capsule — tees and a shirt, designed at a kitchen table and stitched in small batches.",
+      "about.step2Year": "2021",
+      "about.step2Title": "Our Studio Opens",
+      "about.step2Desc": "Demand grew fast enough to open a small Karachi studio — a fitting room, a fabric wall, and a growing team.",
+      "about.step3Year": "2023",
+      "about.step3Title": "Shop Goes Online",
+      "about.step3Desc": "We took the collection online so anyone, anywhere, could build their everyday wardrobe with Evora.",
+      "about.step4Year": "2025",
+      "about.step4Title": "Unisex & Core Staples",
+      "about.step4Desc": "From relaxed unisex staples to refined core pieces, we expanded the line without losing the clean Evora feel.",
+      "about.step5Year": "Today",
+      "about.step5Title": "Still Designing, Still Stitching",
+      "about.step5Desc": "Same studio, same standards — just more styles, more sizes, and more reasons to open your wardrobe.",
+      "about.blogHeading": "From The Studio",
+      "about.blogSub": "Latest Notes & Stories",
+      "about.blog1Title": "What Makes a Great Everyday Tee",
+      "about.blog1Desc": "How we picked the cotton, weight, and fit for our raglan star tee.",
+      "about.blog2Title": "Behind Our Embroidery",
+      "about.blog2Desc": "The stitch work, the trim, and why our embroidered pieces have been a top seller since day one.",
+      "about.blog3Title": "How We Ship Across Pakistan",
+      "about.blog3Desc": "A peek into our studio-to-door delivery and exchange process.",
+      "cookie.desc": "We use cookies to remember your cart, account, and preferences. By accepting, you agree to our use of essential and preference cookies.",
+      "cookie.accept": "Accept All",
+      "cookie.reject": "Reject All",
+      "cookie.customize": "Customize",
+      "cookie.preferences": "Cookie Preferences",
+      "cookie.essential": "Essential",
+      "cookie.essential.desc": "Required for the site to function",
+      "cookie.preferences_cat": "Preferences",
+      "cookie.preferences_cat.desc": "Remember your language, theme, and currency settings",
+      "cookie.cart": "Cart & Account",
+      "cookie.cart.desc": "Remember your shopping cart and account session",
+      "cookie.save": "Save Preferences",
+      "float.search": "Search the shop",
+      "float.top": "Back to top",
+      "product.add_to_cart": "Add to cart",
+      "product.decrease": "Decrease quantity",
+      "product.increase": "Increase quantity",
+      "order.success": "Order Placed!",
+      "order.thank_you": "Thank you for your order.",
+      "order.number": "Order Number",
+      "order.email_sent": "A confirmation has been sent to your email.",
+      "order.continue_shopping": "Continue Shopping"
+    },
+    ur: {
+      "nav.search": "تلاش",
+      "nav.account": "اکاؤنٹ",
+      "nav.cart": "کارٹ",
+      "dropdown.settings": "ترتیبات",
+      "dropdown.language": "زبان",
+      "dropdown.theme": "تھیم",
+      "dropdown.currency": "کرنسی",
+      "dropdown.my_account": "میرا اکاؤنٹ",
+      "lang.en": "English",
+      "lang.ur": "اردو",
+      "theme.light": "ہلکا",
+      "theme.dark": "گہرا",
+      "currency.pkr": "پیکے آر (روپے)",
+      "currency.usd": "یو ایس ڈی ($)",
+      "carousel.shop_now": "اب خریداری کریں",
+      "search.placeholder": "اولو ڈریپ کو-آرڈ سیٹ تلاش کریں...",
+      "category.popular_items": "مشہور <em>آئٹمز</em>",
+      "category.view_all": "سب دیکھیں &rarr;",
+      "category.men": "مرد",
+      "category.women": "خواتین",
+      "category.unisex": "یونیسکس",
+      "story.eyebrow": "ہماری کہانی",
+      "story.title": "پہنے کے لیے بنایا گیا،<br><em>دائمی بنایا گیا</em>",
+      "story.desc": "ایوورا روزانہ پہننے کے لیے ایک مآڈرن کپڑے کا برانڈ ہے۔ ہم صاف، اچھی فٹنگ والے تکڑے ڈیزائن کرتے ہیں جو معیاری کپڑے سے بنے ہوتے ہیں — لیمب، جیے، اور موسمان کے ذریعے پیار کیے جانے کے لیے بنائے گئے۔",
+      "story.point1": "سوچ سمجھ کر منتخب کردہ، سانس لینے والے کپڑے",
+      "story.point2": "فیٹر پتلے، نه مانکین",
+      "story.point3": "چھوٹے بیچز، کم بربادی",
+      "story.read_our_story": "ہماری کہانی پڑھیں",
+      "story.shop_collection": "کالکشن خریدیں",
+      "values.eyebrow": "ہم کیا کھڑے ہیں",
+      "values.title": "ہماری اقدار",
+      "values.design.title": "خاموش ڈیزائن، سچے کپڑے",
+      "values.design.desc": "ہم شور الاگ کرتے ہیں۔ ہر سلائی، ہر ریشہ اس لیے چنا جاتا ہے کہ یہ پورے دن کے بعد کیسے محسوس ہوتا ہے — نه اس لیے کہ یہ ہینجر پر کیسا لگتا ہے۔",
+      "values.fit.title": "حقیقی جسموں پر مکمل فٹ",
+      "values.fit.desc": "ہمارے پٹرن ایسے لوگوں پر آزمائے جاتے ہیں جو حرکت کرتے ہیں، بیٹھتے ہیں، کھینچتے ہیں، اور ان میں جیتے ہیں۔ کوئی مانکین شارٹ کٹ نہیں۔",
+      "values.waste.title": "چھوٹے بیچز، کم بربادی",
+      "values.waste.desc": "ہم کنٹرولڈ رن میں پیداوار کرتے ہیں۔ جو نہیں بکتا وہ لینڈ فل نہیں جاتا۔",
+      "journey.eyebrow": "ہماری یاترا",
+      "journey.title": "ایک سنگل اسکیچ بک سے بڑھتے ہوئے برانڈ تک",
+      "journey.2019": "2019",
+      "journey.2019.desc": "کراچی کے ایک ایپارٹمنٹ میں قیم ہوئی۔ پہلی کلکشن: 12 ٹکڑے، ہاتھ سے کٹے ہوئے۔",
+      "journey.2021": "2021",
+      "journey.2021.desc": "پہلی رٹیل پپ اپ۔ تین دن میں 500+ گاہک۔",
+      "journey.2023": "2023",
+      "journey.2023.desc": "خواتین اور یونیسکس لائنز لانچ کیں۔ ٹیم آٹھ ممبرز تک بڑھی۔",
+      "journey.2025": "2025",
+      "journey.2025.desc": "نیا اسٹوڈيو جگہ۔ ان-ہاؤس سمپلنگ اور کوالٹی لب۔",
+      "journey.today": "آج",
+      "journey.today.desc": "پاکستان بھر میں گاہکوں کی خدمت۔ اب بھی روزانہ زندگی کے لیے ڈیزائن کر رہے ہیں۔",
+      "blog.eyebrow": "اسٹوڈيو سے",
+      "blog.title": "تازہ ترین نوٹس اور کہانیاں",
+      "blog.read_more": "مزید پڑھیں &rarr;",
+      "footer.tagline": "مآڈرن کپڑے، روزانہ زندگی کے لیے بنائے گئے۔",
+      "footer.contact": "رابطہ کریں",
+      "footer.phone": "0334-3745379",
+      "footer.studio": "اسٹوڈيو — کراچی، پاکستان",
+      "footer.follow": "ہمیں فالو کریں",
+      "footer.help": "مدد",
+      "footer.support": "رابطہ سپورٹ",
+      "footer.locations": "ہمارے مقامات",
+      "footer.blogs": "بلاگز",
+      "footer.bank": "بینک ڈسکاؤنٹس",
+      "footer.powered": "پاورڈ بائی",
+      "footer.privacy": "پرائیوی پالسی",
+      "footer.faqs": "اکثر پوچھے جانے والے سوالات",
+      "cart.title": "آپ کا کارٹ",
+      "cart.empty": "آپ کا بیگ خالی ہے",
+      "cart.shop_now": "اب خریداری کریں",
+      "cart.add_more": "مزید آئٹمز شامل کریں",
+      "cart.popular_with_order": "آپ کے آرڈر کے ساتھ مقبول",
+      "cart.subtotal": "سب ٹوٹل",
+      "cart.gst": "جی ایس ٹی (18%)",
+      "cart.delivery": "ڈیلیوری",
+      "cart.total": "کل",
+      "cart.checkout": "چیک آؤٹ پر جائیں",
+      "cart.upsell.free_delivery": "مفت ڈیلیوری کے لیے 2،000 روپے اور شامل کریں",
+      "cart.upsell.spend": "مفت ڈیلیوری کے لیے {amount} روپے اور خرچ کریں",
+      "checkout.title": "چیک آؤٹ",
+      "checkout.email": "ای میل",
+      "checkout.phone": "فون",
+      "checkout.address": "ڈیلیوری کا پتہ",
+      "checkout.city": "شہر",
+      "checkout.notes": "آرڈر نوٹس (اختیاری)",
+      "checkout.place_order": "آرڈر دیں",
+      "checkout.order_summary": "آرڈر خلاصہ",
+      "checkout.subtotal": "سب ٹوٹل",
+      "checkout.gst": "جی ایس ٹی (18%)",
+      "checkout.delivery": "ڈیلیوری",
+      "checkout.total": "کل",
+      "checkout.pay_on_delivery": "ڈیلیوری پر ادائیگی",
+      "contact.title": "ہم سے رابطہ کریں",
+      "contact.name": "نام",
+      "contact.email": "ای میل",
+      "contact.subject": "موضوع",
+      "contact.message": "پیغام",
+      "contact.send": "پیغام بھیجیں",
+      "contact.success": "شکریہ! ہم جلد واپس رابطہ کریں گے۔",
+      "contact.error": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
+      "about.eyebrow": "ہمارے بارے میں",
+      "about.title": "ایوورا — پہنے کے لیے بنایا گیا، دائمی بنایا گیا",
+      "cookie.desc": "ہم آپ کی کارٹ، اکاؤنٹ، اور ترجیحات یاد رکھنے کے لیے ککیز استعمال کرتے ہیں۔ قبول کرنے پر، آپ ضروری اور ترجیحی ککیز کے استعمال سے اتفاق کرتے ہیں۔",
+      "cookie.accept": "سب قبول کریں",
+      "cookie.reject": "سب رد کریں",
+      "cookie.customize": "حسب مرضی بنائیں",
+      "cookie.preferences": "ککی ترجیحات",
+      "cookie.essential": "ضروری",
+      "cookie.essential.desc": "سائٹ کے کام کرنے کے لیے ضروری",
+      "cookie.preferences_cat": "ترجیحات",
+      "cookie.preferences_cat.desc": "آپ کی زبان، تھیم، اور کرنسی کی ترجیحات یاد رکھیں",
+      "cookie.cart": "کارٹ اور اکاؤنٹ",
+      "cookie.cart.desc": "آپ کی شاپنگ کارٹ اور اکاؤنٹ سیشن یاد رکھیں",
+      "cookie.save": "ترجیحات محفوظ کریں",
+      "float.search": "دکان تلاش کریں",
+      "float.top": "واپس اوپر جائیں",
+      "product.add_to_cart": "کارٹ میں شامل کریں",
+      "product.decrease": "مقدار کم کریں",
+      "product.increase": "مقدار بڑھائیں",
+      "order.success": "آرڈر مقرر!",
+      "order.thank_you": "آپ کے آرڈر کا شکریہ۔",
+      "order.number": "آرڈر نمبر",
+      "order.email_sent": "توثیق آپ کے ای میل پر بھیجی گئی ہے۔",
+      "order.continue_shopping": "خریداری جاری رکھیں"
+    }
+  };
+
+  function t(key) {
+    var lang = document.documentElement.getAttribute("lang") || "en";
+    var dict = I18N[lang] || I18N.en;
+    return dict[key] || key;
+  }
+
+  // Apply translations using the i18n loader (fetches JSON files)
+  function applyTranslations() {
+    if (window.I18N_LOADER && window.I18N_LOADER.applyTranslations) {
+      window.I18N_LOADER.applyTranslations();
+    }
+  }  // Load and render dynamic site content from the public API
   async function loadSiteContent() {
     try {
       var result = await fetch('/api/site-content/public');
@@ -235,7 +560,14 @@
   function priceGroupHtml(p) {
     var original = Number(p.originalPrice);
     var discounted = Number.isFinite(original) && original > Number(p.price);
-    var money = function (n) { return 'Rs. ' + Number(n).toLocaleString('en-US'); };
+    var currency = window.EVORA_API && window.EVORA_API.currency || 'PKR';
+    var money = function (n) {
+      var amount = Number(n);
+      if (currency === 'USD') {
+        amount = (amount / 280).toFixed(2);
+      }
+      return currency + ' ' + amount.toLocaleString('en-US');
+    };
     return '<span class="price-group">' +
       '<span class="price">' + money(p.price) + '</span>' +
       (discounted ? '<span class="price-original">' + money(original) + '</span>' : '') +
@@ -334,7 +666,7 @@
     helpLink.className = 'categories-panel-link';
     helpLink.textContent = 'Help & Support';
     helpLink.style.marginTop = '8px';
-    helpLink.style.borderTop = '1px solid #f0f0f0';
+    helpLink.style.borderTop = 'none';
     helpLink.style.paddingTop = '16px';
     categoriesPanelList.appendChild(helpLink);
   }
@@ -416,6 +748,14 @@
   }
   syncNavAccountButton();
 
+  // Get consent preferences - defined early for account dropdown
+  function getConsent() {
+    var consent = localStorage.getItem('evora_consent');
+    if (!consent) return { essential: true, preferences: true, cart: true };
+    return JSON.parse(consent);
+  }
+  window.getConsent = getConsent;
+
   // ---------- Account dropdown (Settings: Language, Theme, Currency) ----------
   (function () {
     var wrap = document.getElementById('accountWrap');
@@ -430,10 +770,18 @@
     } catch (e) {}
 
     function applyPreferences() {
+      // Consent check
+      var consent = getConsent();
+      var canSavePrefs = consent && consent.preferences !== false;
+
       // Theme
       var theme = prefs.theme || 'light';
       document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.dir = prefs.language === 'ur' ? 'rtl' : 'ltr';
       updateRadioGroup('theme', theme);
+
+      // Apply translations
+      applyTranslations();
 
       // Currency
       var currency = prefs.currency || 'PKR';
@@ -885,7 +1233,13 @@
   }
 
   function formatPrice(n) {
-    return 'Rs. ' + Number(n).toLocaleString('en-US');
+    var currency = window.EVORA_API && window.EVORA_API.currency || 'PKR';
+    var amount = Number(n);
+    if (currency === 'USD') {
+      // Convert PKR to USD at rate ~280
+      amount = (amount / 280).toFixed(2);
+    }
+    return currency + ' ' + amount.toLocaleString('en-US');
   }
 
   var productsById = Object.create(null);
@@ -1657,13 +2011,6 @@
     function hasConsent() {
       var consent = localStorage.getItem('evora_consent');
       return consent !== null;
-    }
-
-    // Get current consent preferences
-    function getConsent() {
-      var consent = localStorage.getItem('evora_consent');
-      if (!consent) return { essential: true, preferences: true, cart: true };
-      return JSON.parse(consent);
     }
 
     // Save consent preferences

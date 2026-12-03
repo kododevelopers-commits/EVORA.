@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://evora-server.vercel.app/menu.html">
   <meta name="theme-color" content="#1a1a1a">
   <link rel="icon" type="image/svg+xml" href="assets/evora-logo.svg">
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 
@@ -61,7 +61,7 @@
   <div class="cart-float-bar" id="cartFloatBar" role="button" tabindex="0" aria-label="View cart">
     <span class="cfb-shine"></span>
     <span class="cfb-count">0</span>
-    <span class="cfb-label">View Cart</span>
+    <span class="cfb-label" data-i18n="float.viewCart">View Cart</span>
     <span class="cfb-price">Rs. 0</span>
     <span class="cfb-arrow">&rarr;</span>
   </div>
@@ -107,37 +107,37 @@
           <div class="options-dropdown" id="accountDropdown" role="menu">
             <div class="dropdown-header">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>Settings</span>
+              <span data-i18n="account.settings">Settings</span>
             </div>
             <div class="dropdown-divider"></div>
             <div class="dropdown-section">
-              <span class="dropdown-label">Language</span>
+              <span class="dropdown-label" data-i18n="account.language">Language</span>
               <div class="dropdown-options" role="group" aria-label="Language">
-                <button class="dropdown-option" data-setting="language" data-value="en" role="menuitemradio" aria-checked="true">English</button>
-                <button class="dropdown-option" data-setting="language" data-value="ur" role="menuitemradio" aria-checked="false">اردو</button>
+                <button class="dropdown-option" data-setting="language" data-value="en" role="menuitemradio" aria-checked="true" data-i18n="account.english">English</button>
+                <button class="dropdown-option" data-setting="language" data-value="ur" role="menuitemradio" aria-checked="false" data-i18n="account.urdu">اردو</button>
               </div>
             </div>
             <div class="dropdown-section">
-              <span class="dropdown-label">Theme</span>
+              <span class="dropdown-label" data-i18n="account.theme">Theme</span>
               <div class="dropdown-options" role="group" aria-label="Theme">
-                <button class="dropdown-option" data-setting="theme" data-value="light" role="menuitemradio" aria-checked="true">Light</button>
-                <button class="dropdown-option" data-setting="theme" data-value="dark" role="menuitemradio" aria-checked="false">Dark</button>
+                <button class="dropdown-option" data-setting="theme" data-value="light" role="menuitemradio" aria-checked="true" data-i18n="account.light">Light</button>
+                <button class="dropdown-option" data-setting="theme" data-value="dark" role="menuitemradio" aria-checked="false" data-i18n="account.dark">Dark</button>
               </div>
             </div>
             <div class="dropdown-section">
-              <span class="dropdown-label">Currency</span>
+              <span class="dropdown-label" data-i18n="account.currency">Currency</span>
               <div class="dropdown-options" role="group" aria-label="Currency">
-                <button class="dropdown-option" data-setting="currency" data-value="PKR" role="menuitemradio" aria-checked="true">PKR (Rs.)</button>
-                <button class="dropdown-option" data-setting="currency" data-value="USD" role="menuitemradio" aria-checked="false">USD ($)</button>
+                <button class="dropdown-option" data-setting="currency" data-value="PKR" role="menuitemradio" aria-checked="true" data-i18n="account.pkr">PKR (Rs.)</button>
+                <button class="dropdown-option" data-setting="currency" data-value="USD" role="menuitemradio" aria-checked="false" data-i18n="account.usd">USD ($)</button>
               </div>
             </div>
             <div class="dropdown-divider"></div>
-            <a href="account.html" class="options-link" role="menuitem">My Account</a>
+            <a href="account.html" class="options-link" role="menuitem" data-i18n="account.myAccount">My Account</a>
           </div>
         </div>
         <div class="cart-wrap">
           <button class="icon-btn cart-btn" id="cartBtn" aria-label="View cart" aria-haspopup="dialog">
-            <img class="icon-btn-img" src="assets/shopping-cart-1135-svgrepo-com.svg" alt="" aria-hidden="true" width="16" height="16">
+            <img class="icon-btn-img" src="assets/shopping-cart-1135-svgrepo-com.svg" alt="" aria-hidden="true" width="22" height="22">
             <span class="badge">0</span>
           </button>
         </div>
@@ -148,9 +148,9 @@
   </header>
 
   <section class="page-banner">
-    <span class="eyebrow-center">New Season, New Looks</span>
-    <h1>What are you wearing today?</h1>
-    <p>Embroidered shirts, co-ord sets, knits, sweatpants &amp; accessories &mdash; curated everyday fits delivered to your door.</p>
+    <span class="eyebrow-center" data-i18n="menu.eyebrow">New Season, New Looks</span>
+    <h1 data-i18n="menu.title">What are you wearing today?</h1>
+    <p data-i18n="menu.desc">Embroidered shirts, co-ord sets, knits, sweatpants &amp; accessories &mdash; curated everyday fits delivered to your door.</p>
   </section>
 
   <section class="menu-preview">
@@ -158,8 +158,8 @@
 
       <form class="search-bar" id="menuSearchForm" role="search">
   <img src="assets/search.png" alt="" class="search-icon-img">
-  <input type="text" id="menuSearchInput" class="search-input" placeholder="Search for Olive Drape Co-Ord Set..." aria-label="Search menu items" autocomplete="off">
-  <button type="submit" class="search-submit-btn" aria-label="Search">
+  <input type="text" id="menuSearchInput" class="search-input" placeholder data-i18n="search.placeholder" aria-label data-i18n-aria="search.searchAria" autocomplete="off">
+  <button type="submit" class="search-submit-btn" aria-label data-i18n-aria="search.searchAria">
     <img src="assets/arrow.svg" alt="" class="search-arrow-img">
   </button>
 </form>
@@ -168,32 +168,32 @@
       <div class="menu-filters-bar">
         <button class="menu-filters-btn" id="menuFiltersBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="menuFiltersPanel">
           <svg class="menu-filters-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="17" cy="12" r="2.2" fill="currentColor"/></svg>
-          <span>Filters</span>
+          <span data-i18n="menu.filtersHeading">Filters</span>
         </button>
-        <span class="menu-filters-active" id="menuFiltersActive">All</span>
+        <span class="menu-filters-active" id="menuFiltersActive" data-i18n="menu.filterAll">All</span>
       </div>
 
       <!-- Filters side panel (slides in from left) -->
       <div class="filters-panel-overlay" id="menuFiltersPanelOverlay"></div>
       <aside class="filters-panel" id="menuFiltersPanel" role="dialog" aria-label="Filters" aria-hidden="true">
         <div class="filters-panel-header">
-          <h3 class="filters-panel-title">Filters</h3>
+          <h3 class="filters-panel-title" data-i18n="menu.filtersHeading">Filters</h3>
         </div>
         <div class="filters-panel-scroll">
           <button class="filter-option active" data-filter="all">
-            <span class="filter-option-label">All</span>
+            <span class="filter-option-label" data-i18n="menu.filterAll">All</span>
             <span class="filter-option-count" data-count="all">0</span>
           </button>
           <button class="filter-option" data-filter="men">
-            <span class="filter-option-label">Men</span>
+            <span class="filter-option-label" data-i18n="menu.filterMen">Men</span>
             <span class="filter-option-count" data-count="men">0</span>
           </button>
           <button class="filter-option" data-filter="women">
-            <span class="filter-option-label">Women</span>
+            <span class="filter-option-label" data-i18n="menu.filterWomen">Women</span>
             <span class="filter-option-count" data-count="women">0</span>
           </button>
           <button class="filter-option" data-filter="unisex">
-            <span class="filter-option-label">Unisex</span>
+            <span class="filter-option-label" data-i18n="menu.filterUnisex">Unisex</span>
             <span class="filter-option-count" data-count="unisex">0</span>
           </button>
         </div>
@@ -202,7 +202,7 @@
       <div class="menu-full-grid" id="menuGrid" data-products="all">
       </div>
 
-      <p class="menu-no-results" id="menuNoResults">No items match your search &mdash; try a different keyword.</p>
+      <p class="menu-no-results" id="menuNoResults" data-i18n="menu.noResults">No items match your search &mdash; try a different keyword.</p>
 
     </div>
   </section>
@@ -210,38 +210,38 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col footer-col-brand">
-        <span class="footer-logo"><img src="assets/evora-logo.svg" alt="Evora" class="footer-logo-img"></span>
-        <p class="footer-tagline">Modern clothing, made for everyday life.</p>
+        <span class="footer-logo"><img src="assets/evora-logo.svg" alt="Evora" class="footer-logo-img" data-i18n-alt="footer.footerDecorationAlt"></span>
+        <p class="footer-tagline" data-i18n="footer.tagline">Modern clothing, made for everyday life.</p>
       </div>
       <div class="footer-col">
-        <h4 class="footer-heading">Contact us</h4>
+        <h4 class="footer-heading" data-i18n="footer.contactHeading">Contact us</h4>
         <p class="footer-contact-line"><span class="ft-icon ft-icon-phone" aria-hidden="true"></span><a href="tel:03343745379">0334-3745379</a></p>
-        <p class="footer-contact-line"><span class="ft-icon ft-icon-pin" aria-hidden="true"></span>Studio &mdash; Karachi, Pakistan</p>
+        <p class="footer-contact-line"><span class="ft-icon ft-icon-pin" aria-hidden="true"></span><span data-i18n="footer.location">Studio &mdash; Karachi, Pakistan</span></p>
       </div>
       <div class="footer-col">
-        <h4 class="footer-heading">Follow us</h4>
+        <h4 class="footer-heading" data-i18n="footer.followHeading">Follow us</h4>
         <div class="footer-social">
-          <a href="#" class="footer-social-link" aria-label="Facebook"><span class="ft-icon ft-icon-fb" aria-hidden="true"></span></a>
-          <a href="#" class="footer-social-link" aria-label="Instagram"><span class="ft-icon ft-icon-ig" aria-hidden="true"></span></a>
+          <a href="#" class="footer-social-link" aria-label="Facebook" data-i18n-aria="footer.facebookAria"><span class="ft-icon ft-icon-fb" aria-hidden="true"></span></a>
+          <a href="#" class="footer-social-link" aria-label="Instagram" data-i18n-aria="footer.instagramAria"><span class="ft-icon ft-icon-ig" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="footer-col">
-        <h4 class="footer-heading">Help</h4>
-        <a href="contact.html" class="footer-link">Contact Support</a>
-        <a href="contact.html" class="footer-link">Our Locations</a>
-        <a href="about.html" class="footer-link">Blogs</a>
-        <a href="contact.html" class="footer-link">Bank Discounts</a>
+        <h4 class="footer-heading" data-i18n="footer.helpHeading">Help</h4>
+        <a href="contact.html" class="footer-link" data-i18n="footer.contactSupport">Contact Support</a>
+        <a href="contact.html" class="footer-link" data-i18n="footer.ourLocations">Our Locations</a>
+        <a href="about.html" class="footer-link" data-i18n="footer.blogs">Blogs</a>
+        <a href="contact.html" class="footer-link" data-i18n="footer.bankDiscounts">Bank Discounts</a>
       </div>
     </div>
     <div class="footer-top-image">
-      <img src="assets/footerbg.png" alt="Footer decoration">
+      <img src="assets/footerbg.png" alt="Footer decoration" data-i18n-alt="footer.footerDecorationAlt">
     </div>
     <div class="footer-bottom">
-      <span class="footer-powered">POWERED BY <a href="#" class="footer-bottom-link">KODO</a></span>
+      <span class="footer-powered" data-i18n="footer.poweredBy">POWERED BY <a href="#" class="footer-bottom-link">KODO</a></span>
       <span class="footer-divider">|</span>
-      <a href="#" class="footer-bottom-link">PRIVACY POLICY</a>
+      <a href="#" class="footer-bottom-link" data-i18n="footer.privacyPolicy">PRIVACY POLICY</a>
       <span class="footer-divider">|</span>
-      <a href="#" class="footer-bottom-link">FAQS</a>
+      <a href="#" class="footer-bottom-link" data-i18n="footer.faqs">FAQS</a>
     </div>
   </footer>
 
@@ -295,9 +295,10 @@
     </div>
   </div>
 
-  <script src="catalog.js?v=30"></script>
-  <script src="api-client.js?v=31"></script>
-  <script src="visitor-track.js?v=1"></script>
-  <script src="script.js?v=32"></script>
+  <script src="catalog.js?v=31"></script>
+  <script src="api-client.js?v=32"></script>
+  <script src="visitor-track.js?v=2"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="script.js?v=33"></script>
 </body>
 </html>

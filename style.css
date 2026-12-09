@@ -729,20 +729,22 @@ button {
 
 .badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  background-color: #1a1a1a;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  min-width: 16px;
-  height: 16px;
+  top: -6px;
+  right: -6px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 3px;
-  border: 2px solid #fff;
+  padding: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  z-index: 10;
 }
 
 .options-dropdown {

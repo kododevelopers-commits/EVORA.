@@ -769,6 +769,25 @@
       prefs = JSON.parse(localStorage.getItem('evora_prefs') || '{}');
     } catch (e) {}
 
+    // Ensure I18N_LOADER is available for applyTranslations
+    if (!window.I18N_LOADER) {
+      // Fallback: simple in-page translation
+      window.I18N_LOADER = {
+        loadLanguage: function() {},
+        applyTranslations: function() {
+          var lang = document.documentElement.getAttribute('lang') || 'en';
+          var elements = document.querySelectorAll('[data-i18n]');
+          elements.forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            var translated = I18N[lang] && I18N[lang][key];
+            if (translated !== undefined) {
+              el.textContent = translated;
+            }
+          });
+        }
+      };
+    }
+
     function applyPreferences() {
       // Consent check
       var consent = getConsent();
